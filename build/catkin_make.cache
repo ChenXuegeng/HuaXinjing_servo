@@ -1,0 +1,2 @@
+fashionstar_servo_py
+-DCATKIN_DEVEL_PREFIX=/home/seh/Code/HXJ_servo/servo_ws/devel -DCMAKE_INSTALL_PREFIX=/home/seh/Code/HXJ_servo/servo_ws/install -G Unix Makefiles

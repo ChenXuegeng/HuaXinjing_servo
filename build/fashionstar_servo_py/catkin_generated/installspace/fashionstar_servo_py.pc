@@ -1,0 +1,8 @@
+prefix=/home/seh/Code/HXJ_servo/servo_ws/install
+
+Name: fashionstar_servo_py
+Description: Description of fashionstar_servo_py
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
