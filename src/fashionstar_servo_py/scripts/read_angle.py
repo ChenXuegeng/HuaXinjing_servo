@@ -3,6 +3,7 @@
 
 import rospy
 import serial
+import sys
 from fashionstar_uart_sdk import UartServoManager
 
 def main():
@@ -12,7 +13,7 @@ def main():
     # 2. 硬件参数配置
     SERVO_PORT_NAME = '/dev/ttyUSB0'  # 你的 USB 转 TTL 端口号
     SERVO_BAUDRATE = 115200           # 舵机波特率 (出厂默认 115200)
-    SERVO_ID = (1, 2)                 # 舵机 ID (出厂默认 0)
+    SERVO_ID = (0, 1)                 # 舵机 ID 
 
     try:
         # 3. 初始化串口
@@ -39,22 +40,24 @@ def main():
             angle_1 = uservo.query_servo_angle(SERVO_ID[0])  # 读取 ID 1 的角度
             angle_2 = uservo.query_servo_angle(SERVO_ID[1]) # 读取 ID 2 的角度
 
-            
-            
-            if angle_1 is not None or angle_2 is not None:
-                for idx, angle in enumerate([angle_1, angle_2]):
-                    if angle is not None:
-                        rospy.loginfo("舵机 [ID:{}] 当前角度: {:.1f}°".format(SERVO_ID[idx], angle))
-                    else:
-                        rospy.logwarn("读取失败！请检查: 1.舵机是否通电 2.通信线接对没 3.ID是否正确")
-            #     rospy.loginfo("舵机 [ID:{}] 当前角度: {:.1f}°".format(SERVO_ID[0], angle_1))
-            # else:
-            #     rospy.logwarn("读取失败！请检查: 1.舵机是否通电 2.通信线接对没 3.ID是否正确")
-
-            # if angle_2 is not None:
-            #     rospy.loginfo("舵机 [ID:{}] 当前角度: {:.1f}°".format(SERVO_ID[1], angle_2))
-            # else:
-            #     rospy.logwarn("读取失败！请检查: 1.舵机是否通电 2.通信线接对没 3.ID是否正确")
+            if angle_1 is not None and angle_2 is not None:
+                sys.stdout.write(
+                    "舵机 [ID:{}] 当前角度: {:.1f}°   舵机 [ID:{}] 当前角度: {:.1f}°\n".format(
+                        SERVO_ID[0], angle_1,
+                        SERVO_ID[1], angle_2,
+                    )
+                )
+                sys.stdout.flush()
+            elif angle_1 is not None:
+                sys.stdout.write("舵机 [ID:{}] 当前角度: {:.1f}°\n".format(SERVO_ID[0], angle_1))
+                sys.stdout.flush()
+                rospy.logwarn("舵机 [ID:{}] 读取失败，请检查连接或 ID 是否正确".format(SERVO_ID[1]))
+            elif angle_2 is not None:
+                rospy.logwarn("舵机 [ID:{}] 读取失败，请检查连接或 ID 是否正确".format(SERVO_ID[0]))
+                sys.stdout.write("舵机 [ID:{}] 当前角度: {:.1f}°\n".format(SERVO_ID[1], angle_2))
+                sys.stdout.flush()
+            else:
+                rospy.logwarn("读取失败！请检查: 1.舵机是否通电 2.通信线接对没 3.ID是否正确")
                 
             rate.sleep()
 

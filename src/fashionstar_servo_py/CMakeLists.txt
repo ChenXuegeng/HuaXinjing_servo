@@ -163,6 +163,20 @@ include_directories(
 #   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 # )
 
+## Install Python scripts so they are available to rosrun/roslaunch and shell completion
+catkin_install_python(PROGRAMS
+  scripts/config_servo.py
+  scripts/convert_cur_to_tor.py
+  scripts/gravity_compensation_monitor.py
+  scripts/read_angle.py
+  scripts/set_origin_point.py
+  scripts/set_servo_angle.py
+  scripts/ping.py
+  scripts/velocity_gravity_compensation.py
+  scripts/adaptive_gravity_compensation.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
 ## Mark executables for installation
 ## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_executables.html
 # install(TARGETS ${PROJECT_NAME}_node
