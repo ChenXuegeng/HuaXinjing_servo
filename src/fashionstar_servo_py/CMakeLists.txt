@@ -172,8 +172,9 @@ catkin_install_python(PROGRAMS
   scripts/set_origin_point.py
   scripts/set_servo_angle.py
   scripts/ping.py
-  scripts/velocity_gravity_compensation.py
   scripts/adaptive_gravity_compensation.py
+  scripts/servo_angle_reader.py
+  scripts/servo_angle_subscriber.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 

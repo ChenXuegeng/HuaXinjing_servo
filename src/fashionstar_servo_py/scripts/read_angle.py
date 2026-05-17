@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
+'''
+总线伺服舵机
+> 读取舵机角度脚本 <
+'''
 import rospy
 import serial
 import sys
